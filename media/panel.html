@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PC Keys</title>
+<style>
+body{margin:0;padding:12px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#1e1e1e;color:#ccc}
+.key-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.group-label{font-size:11px;font-weight:600;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.group-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.key-button{min-width:48px;min-height:48px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;color:#fff;background:#0e639c}
+.key-button:active{transform:scale(.95)}
+.key-button.active{opacity:.7}
+.key-button[data-id^=ctrl]{background:#d97706}
+.key-button[data-id^=up],.key-button[data-id^=down],.key-button[data-id^=left],.key-button[data-id^=right]{background:#059669}
+</style></head><body>
+<div id="kc" data-keys="${keysJson}"></div>
+<script nonce="${nonce}">document.addEventListener("DOMContentLoaded",function(){
+var c=document.getElementById("kc");if(!c)return;
+function r(k){c.innerHTML="";var g={};k.forEach(function(x){(g[x.category]||(g[x.category]=[])).push(x)});Object.keys(g).forEach(function(cat){var d=document.createElement("div");d.className="key-group";var l=document.createElement("div");l.className="group-label";l.textContent=cat.charAt(0).toUpperCase()+cat.slice(1);d.appendChild(l);var bd=document.createElement("div");bd.className="group-buttons";g[cat].forEach(function(key){var b=document.createElement("button");b.className="key-button";b.dataset.id=key.id;b.textContent=key.label;b.addEventListener("click",function(){try{var v=acquireVsCodeApi();v.postMessage({type:"sendKey",id:key.id})}catch(e){}b.classList.add("active");setTimeout(function(){b.classList.remove("active")},150)});bd.appendChild(b)});d.appendChild(bd);c.appendChild(d)})}
+try{var k=JSON.parse(c.dataset.keys);if(k.length)r(k)}catch(e){}
+});</script>
+</body></html>

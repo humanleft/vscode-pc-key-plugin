@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: var(--vscode-font-family);
+  background-color: var(--vscode-sideBar-background);
+  color: var(--vscode-sideBar-foreground);
+}
+
+#keys-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.key-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.group-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.key-button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.1s ease;
+  user-select: none;
+}
+
+.key-button:active {
+  transform: scale(0.95);
+}
+
+.key-button.active {
+  animation: pulse 0.15s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.key-button[data-id^="esc"],
+.key-button[data-id^="tab"] {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+.key-button[data-id^="ctrl"] {
+  background-color: #d97706;
+  color: white;
+}
+
+.key-button[data-id^="up"],
+.key-button[data-id^="down"],
+.key-button[data-id^="left"],
+.key-button[data-id^="right"] {
+  background-color: #059669;
+  color: white;
+}
+
+.key-button:hover {
+  opacity: 0.9;
+}
